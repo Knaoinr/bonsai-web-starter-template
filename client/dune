@@ -1,0 +1,23 @@
+(library
+ (name bonsai_starter_template_client)
+ (libraries ;;
+  bonsai_starter_template_common
+  bonsai_web
+  bonsai_web_components.web_ui_url_var
+  core
+  js_of_ocaml
+  skyline
+  uri_parsing
+  uri)
+ (inline_tests
+  (modes js))
+ (preprocess
+  (pps ppx_jane bonsai.ppx_bonsai ppx_html ppx_css js_of_ocaml-ppx ppx_with)))
+
+(env
+ (_
+  (js_of_ocaml
+   (flags
+    (:standard --effects=cps))
+   (build_runtime_flags
+    (:standard --effects=cps)))))

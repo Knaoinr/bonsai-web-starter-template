@@ -1,0 +1,19 @@
+(executable
+ (name server)
+ (libraries
+  cohttp_static_handler
+  async_rpc_websocket
+  core
+  bonsai_starter_template_common)
+ (preprocess
+  (pps ppx_jane))
+ (promote
+  (into ../bin)))
+
+(env
+ (_
+  (js_of_ocaml
+   (flags
+    (:standard --effects=cps))
+   (build_runtime_flags
+    (:standard --effects=cps)))))

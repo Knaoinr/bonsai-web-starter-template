@@ -1,0 +1,17 @@
+(library
+ (name bonsai_starter_template_common)
+ (libraries ;;
+  async_rpc_kernel
+  core)
+ (inline_tests
+  (modes js))
+ (preprocess
+  (pps ppx_jane)))
+
+(env
+ (_
+  (js_of_ocaml
+   (flags
+    (:standard --effects=cps))
+   (build_runtime_flags
+    (:standard --effects=cps)))))

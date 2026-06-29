@@ -1,0 +1,14 @@
+{
+  "ocaml.sandbox": {
+    "kind": "opam",
+    "switch": "5.2.0+ox"
+  },
+  "emeraldwalk.runonsave": {
+    "commands": [
+      {
+        "match": "\\.(ml|mli)$",
+        "cmd": "ocamlformat --inplace ${file}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+(executable
+ (name main)
+ (modes js)
+ (libraries core bonsai_web bonsai_starter_template_client)
+ (promote))
+
+(env
+ (_
+  (js_of_ocaml
+   (flags
+    (:standard --effects=cps))
+   (build_runtime_flags
+    (:standard --effects=cps)))))
