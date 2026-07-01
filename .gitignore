@@ -1,0 +1,4 @@
+.DS_Store
+_build/
+bin/server.exe
+bin/main.bc.js

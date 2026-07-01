@@ -11,6 +11,7 @@ let component (graph @ local) =
       Rpc_effect.Rpc.poll
         Protocol.Counter.rpc
         (Bonsai.return ())
+        ~equal_query:[%equal: unit]
         ~every:(Bonsai.return (Time_ns.Span.of_sec 0.1))
         ~output_type:Last_ok_response
         graph
@@ -26,19 +27,15 @@ let component (graph @ local) =
         graph
     in
     let%arr counter and dec_counter and inc_counter in
+    let counter_str = Option.value_map counter ~f:Int.to_string ~default:"" in
     {%html|
       <div style="display: flex; gap: 4px">
-        <Skyline.Button.view ~on_click:%{dec_counter}>-</>
-        Counter: %{counter#Int}
-        <Skyline.Button.view ~on_click:%{inc_counter}>+</>
+        <Skyline_button_v2.view ~on_click:%{dec_counter () |> Effect.ignore_m}>-</>
+        Counter: #{counter_str}
+        <Skyline_button_v2.view ~on_click:%{inc_counter () |> Effect.ignore_m}>+</>
       </div>
     |}
   | Not_found ->
     Bonsai.return
-      {%html|
-        <Skyline.Placeholder.view
-          ~title:%{"Not Found"}
-          ~message:(<div>Go back home!</div>)>
-        </>
-      |}
+      {%html|Page not found!|}
 ;;
